@@ -1,1 +1,1 @@
-a website for stilish out fits
+a website for stylish out fits
