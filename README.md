@@ -1,3 +1,4 @@
+```
 a website for stylish out fits
 
 clothing-store/
@@ -104,3 +105,4 @@ clothing-store/
 ├── README.md
 ├── package.json
 └── package-lock.json
+```
