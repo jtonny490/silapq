@@ -1,108 +1,84 @@
 ```
-a website for stylish out fits
-
-clothing-store/
+jakombaka/
+├── cmd/
+│   └── server/
+│       └── main.go                 # or server.go — entry point shown above
 │
-├── index.html
-├── shop.html
-├── product.html
-├── cart.html
-├── checkout.html
-├── login.html
-├── register.html
-├── profile.html
-├── wishlist.html
-├── contact.html
-├── about.html
-├── faq.html
-│
-├── assets/
+├── internal/
+│   ├── handler/                    # HTTP layer — parses requests, calls services, writes responses
+│   │   ├── auth_handler.go
+│   │   ├── product_handler.go
+│   │   ├── cart_handler.go
+│   │   └── order_handler.go
 │   │
-│   ├── css/
-│   │   ├── style.css
-│   │   ├── home.css
-│   │   ├── shop.css
-│   │   ├── product.css
-│   │   ├── cart.css
-│   │   ├── auth.css
-│   │   └── responsive.css
+│   ├── service/                    # Business logic layer
+│   │   ├── auth_service.go
+│   │   ├── product_service.go
+│   │   ├── cart_service.go
+│   │   └── order_service.go
 │   │
-│   ├── js/
-│   │   ├── main.js
-│   │   ├── products.js
-│   │   ├── cart.js
-│   │   ├── wishlist.js
-│   │   ├── checkout.js
-│   │   ├── auth.js
-│   │   └── search.js
+│   ├── repository/                 # Data access layer — talks to the DB
+│   │   ├── user_repository.go
+│   │   ├── product_repository.go
+│   │   ├── cart_repository.go
+│   │   └── order_repository.go
 │   │
-│   ├── images/
-│   │   ├── logo.png
-│   │   ├── banners/
-│   │   ├── products/
-│   │   │   ├── men/
-│   │   │   ├── women/
-│   │   │   └── kids/
-│   │   └── icons/
-│   │
-│   └── fonts/
-│
-├── data/
-│   ├── products.json
-│   ├── categories.json
-│   └── users.json
-│
-├── components/
-│   ├── navbar.html
-│   ├── footer.html
-│   ├── product-card.html
-│   └── modal.html
-│
-├── backend/
-│   │
-│   ├── server.js
-│   │
-│   ├── config/
-│   │   └── database.js
-│   │
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Product.js
-│   │   ├── Cart.js
-│   │   └── Order.js
-│   │
-│   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── productController.js
-│   │   ├── cartController.js
-│   │   └── orderController.js
-│   │
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── productRoutes.js
-│   │   ├── cartRoutes.js
-│   │   └── orderRoutes.js
+│   ├── model/                      # Domain structs / GORM models
+│   │   ├── user.go
+│   │   ├── product.go              # includes size, color, stock variants
+│   │   ├── cart.go
+│   │   └── order.go
 │   │
 │   ├── middleware/
-│   │   ├── auth.js
-│   │   └── errorHandler.js
+│   │   ├── auth.go                 # JWT validation
+│   │   ├── admin.go                # role check
+│   │   └── cors.go
 │   │
-│   └── uploads/
-│       └── products/
+│   └── dto/                        # request/response payload structs (optional but clean)
+│       ├── product_dto.go
+│       ├── cart_dto.go
+│       └── order_dto.go
 │
-├── admin/
-│   ├── dashboard.html
-│   ├── products.html
-│   ├── orders.html
-│   ├── customers.html
-│   └── analytics.html
+├── pkg/                             # shared reusable utilities (not app-specific business logic)
+│   ├── jwt/
+│   │   └── jwt.go
+│   ├── hash/
+│   │   └── password.go
+│   └── response/
+│       └── response.go             # standard JSON response helpers
 │
-├── database/
-│   ├── schema.sql
-│   └── seed.sql
+├── migrations/                      # SQL migration files
+│   ├── 000001_create_users_table.up.sql
+│   ├── 000001_create_users_table.down.sql
+│   ├── 000002_create_products_table.up.sql
+│   └── 000002_create_products_table.down.sql
 │
+├── web/                             # vanilla frontend
+│   ├── index.html
+│   ├── css/
+│   │   ├── tokens.css               # design tokens (colors, spacing, typography)
+│   │   ├── base.css
+│   │   └── components.css
+│   ├── js/
+│   │   ├── api.js                   # fetch wrapper for calling the Go API
+│   │   ├── auth.js
+│   │   ├── products.js
+│   │   ├── cart.js
+│   │   └── main.js
+│   └── assets/
+│       └── images/
+│
+├── tests/
+│   ├── handler/
+│   ├── service/
+│   └── repository/
+│
+├── .env.example
 ├── .gitignore
-├── README.md
-├── package.json
-└── package-lock.json
+├── Dockerfile                       # multi-stage build
+├── docker-compose.yml               # app + postgres
+├── Makefile                         # build, run, test, migrate targets
+├── go.mod
+├── go.sum
+└── README.md
 ```
